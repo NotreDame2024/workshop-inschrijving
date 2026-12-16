@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Inschrijving | Klas 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --primary: #38bdf8;
+      --accent: #f43f5e;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #e11d48 100%);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid rgba(255,255,255,0.1);
+    }
+
+    header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card:hover:not(.full) {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--primary);
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      background: #1e3148;
+    }
+
+    .card.full {
+      opacity: 0.55;
+      cursor: not-allowed;
+      border-color: #475569;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .emoji {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+    }
+
+    .badge.location {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    .badge.seats-low {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .badge.seats-full {
+      background: #ef4444;
+      color: white;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .preview-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .preview-link:hover {
+      text-decoration: underline;
+    }
+
+    .select-btn {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card.selected .select-btn {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    .card.full .select-btn {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .form-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: #e2e8f0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: white;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: white;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--success);
+      color: #6ee7b7;
+    }
+
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚀 Kies jouw Techniek &amp; Science Workshop!</h1>
+    <p>Zin om zelf te bouwen, programmeren en experimenteren? Bekijk de 5 workshops hieronder, kies je favoriet en schrijf je snel in. Let op: <strong>vol = vol!</strong></p>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">1. Klik op de workshop die jij wilt volgen</h2>
+
+    <div class="grid" id="workshop-grid">
+      <!-- Techhub -->
+      <div class="card" data-id="techhub" onclick="kiesWorkshop('techhub')">
+        <div>
+          <div class="card-top">
+            <span class="emoji">🤖</span>
+            <div class="badges">
+              <span class="badge location">📍 Locatie: Nijmegen</span>
+              <span class="badge" id="seats-techhub">Plekken laden...</span>
+            </div>
+          </div>
+          <h3>Techhub Huisjes</h3>
+          <p>Duik in de wereld van slimme technologie! Je gaat aan de slag met <strong>2 verschillende practica</strong>. Race met echte <strong>waterstofauto’s</strong>, programmeer je eigen robotjes of ontwerp een razendsnelle magnetische knikkerbaan.</p>
+        </div>
+        <button type="button" class="select-btn" id="btn-techhub">Kies deze workshop</button>
+      </div>
+
+      <!-- Technovium -->
+      <div class="card" data-id="technovium" onclick="kiesWorkshop('technovium')">
+        <div>
+          <div class="card-top">
+            <span class="emoji">⚡</span>
+            <div class="badges">
+              <span class="badge location">📍 Locatie: Nijmegen</span>
+              <span class="badge" id="seats-technovium">Plekken laden...</span>
+            </div>
+          </div>
+          <h3>Technovium</h3>
+          <p>Bij Junior Technovium draait alles om zelf doen en ontdekken! Tijdens deze gave, praktische workshops test je jouw technische skills met echte machines, gereedschap en nieuwste technieken.</p>
+          <a class="preview-link" href="https://e.edso.nl/link?id=Q4BVanRqLpE:x3OPAK7SvUTv52xRAASt8A:lxsLjag6TqUYEOzN3A2eJzBD33Z1Brl3R2Xu8TcpjuNjeBDaRbBuJOLdspCsTOnxFIA5f4eh_L1E6fpgSu-m2cgqb8ovApF7sqcO4nt4gjnMnvAQXIhaiOHV3ID0ScVaRnxhZniEBb36g9WOAJ01rNvsI-JDBzedTKSjcyBnONpeu3MVfOySow4tUOoa1R-_:39GTKULLZUAMVCdji4WN82_9PM0xU5dKexyeXPJvuA0" target="_blank" onclick="event.stopPropagation()">🎬 Bekijk hier alvast een voorproefje &rarr;</a>
+        </div>
+        <button type="button" class="select-btn" id="btn-technovium">Kies deze workshop</button>
+      </div>
+
+      <!-- Aardappelpracticum -->
+      <div class="card" data-id="aardappel" onclick="kiesWorkshop('aardappel')">
+        <div>
+          <div class="card-top">
+            <span class="emoji">🥔</span>
+            <div class="badges">
+              <span class="badge" id="seats-aardappel">Plekken laden...</span>
+            </div>
+          </div>
+          <h3>Aardappelpracticum</h3>
+          <p>Wie denkt dat een aardappel saai is, heeft het goed mis! In het lab ontdek je welke verborgen krachten er in een pieper zitten. Wek stroom op, doe verrassende chemische proefjes en test de wetenschap achter alledaags eten.</p>
+        </div>
+        <button type="button" class="select-btn" id="btn-aardappel">Kies deze workshop</button>
+      </div>
+
+      <!-- Lego challenge -->
+      <div class="card" data-id="lego" onclick="kiesWorkshop('lego')">
+        <div>
+          <div class="card-top">
+            <span class="emoji">🧱</span>
+            <div class="badges">
+              <span class="badge" id="seats-lego">Plekken laden...</span>
+            </div>
+          </div>
+          <h3>Lego Challenge</h3>
+          <p>Bouwen met LEGO, maar dan op pro-niveau! Ga de strijd aan met je klasgenoten in slimme constructie-opdrachten. Wie bouwt de sterkste brug, het snelste voertuig of de slimste kettingreactie?</p>
+        </div>
+        <button type="button" class="select-btn" id="btn-lego">Kies deze workshop</button>
+      </div>
+
+      <!-- Lichtbal Asteroïde -->
+      <div class="card" data-id="asteroide" onclick="kiesWorkshop('asteroide')">
+        <div>
+          <div class="card-top">
+            <span class="emoji">☄️</span>
+            <div class="badges">
+              <span class="badge" id="seats-asteroide">Plekken laden...</span>
+            </div>
+          </div>
+          <h3>Lichtbal Asteroïde</h3>
+          <p>Maak je eigen futuristische <strong>OPITEC LED-bal Asteroïde</strong>! Je zet zelf de elektronica en onderdelen in elkaar zodat jouw asteroïde straks spectaculair oplicht. En het mooiste: je mag hem na afloop mee naar huis nemen!</p>
+        </div>
+        <button type="button" class="select-btn" id="btn-asteroide">Kies deze workshop</button>
+      </div>
+    </div>
+
+    <div class="form-box" id="form-section">
+      <h2 class="section-title">2. Vul je gegevens in</h2>
+      <form id="inschrijfForm">
+        <div class="form-group">
+          <label for="naam">Voor- en achternaam</label>
+          <input type="text" id="naam" required placeholder="Bijv. Sam de Vries" />
+        </div>
+
+        <div class="form-group">
+          <label for="klas">Jouw klas</label>
+          <select id="klas" required>
+            <option value="" disabled selected>-- Kies jouw klas --</option>
+            <option value="1A">1A</option>
+            <option value="1B">1B</option>
+            <option value="1C">1C</option>
+            <option value="1D">1D</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gekozenWorkshop">Gekozen workshop</label>
+          <select id="gekozenWorkshop" required onchange="kiesWorkshop(this.value)">
+            <option value="" disabled selected>-- Kies eerst een workshop hierboven --</option>
+            <option value="techhub">Techhub huisjes (Locatie: Nijmegen)</option>
+            <option value="technovium">Technovium (Locatie: Nijmegen)</option>
+            <option value="aardappel">Aardappelpracticum</option>
+            <option value="lego">Lego challenge</option>
+            <option value="asteroide">Lichtbal Asteroïde</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Definitief inschrijven</button>
+        <div class="alert" id="feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 👇 PLAK HIERONDER JOUW GOOGLE APPS SCRIPT URL TUSSEN DE AANHALINGSTEKENS 👇
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby107KCNpf4S2ABGCQP4WGKHzmKzhpoKshvKCr7rGY2Dkc9lhEbmgVxYubGHS1F66SI/exec";
+    // =========================================================================
+
+    const maxPlekken = {
+      techhub: 25,
+      technovium: 30,
+      aardappel: 25,
+      lego: 25,
+      asteroide: 25
+    };
+
+    let huidigePlekken = { ...maxPlekken };
+
+    function updateWeergave(beschikbaar) {
+      huidigePlekken = beschikbaar;
+      for (const [id, vrij] of Object.entries(beschikbaar)) {
+        const badge = document.getElementById(`seats-${id}`);
+        const card = document.querySelector(`.card[data-id="${id}"]`);
+        const btn = document.getElementById(`btn-${id}`);
+        const option = document.querySelector(`#gekozenWorkshop option[value="${id}"]`);
+
+        if (vrij <= 0) {
+          badge.textContent = "VOL (0 plekken)";
+          badge.className = "badge seats-full";
+          card.classList.add("full");
+          card.classList.remove("selected");
+          btn.textContent = "Deze workshop is vol";
+          if (option) option.disabled = true;
+          if (document.getElementById("gekozenWorkshop").value === id) {
+            document.getElementById("gekozenWorkshop").value = "";
+          }
+        } else {
+          badge.textContent = `Nog ${vrij} van ${maxPlekken[id]} plekken`;
+          badge.className = vrij <= 5 ? "badge seats-low" : "badge";
+          card.classList.remove("full");
+          if (option) option.disabled = false;
+        }
+      }
+    }
+
+    function kiesWorkshop(id) {
+      if (!id || huidigePlekken[id] <= 0) return;
+
+      document.querySelectorAll(".card").forEach(c => {
+        c.classList.remove("selected");
+        const cId = c.getAttribute("data-id");
+        if (huidigePlekken[cId] > 0) {
+          document.getElementById(`btn-${cId}`).textContent = "Kies deze workshop";
+        }
+      });
+
+      const selectedCard = document.querySelector(`.card[data-id="${id}"]`);
+      if (selectedCard) {
+        selectedCard.classList.add("selected");
+        document.getElementById(`btn-${id}`).textContent = "✓ Geselecteerd";
+      }
+      document.getElementById("gekozenWorkshop").value = id;
+    }
+
+    async function laadPlekken() {
+      if (SCRIPT_URL.includes("PLAK_HIER")) {
+        updateWeergave(maxPlekken);
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        updateWeergave(data);
+      } catch (e) {
+        console.error("Kon plekken niet ophalen:", e);
+        updateWeergave(maxPlekken);
+      }
+    }
+
+    document.getElementById("inschrijfForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const feedback = document.getElementById("feedback");
+
+      const naam = document.getElementById("naam").value.trim();
+      const klas = document.getElementById("klas").value;
+      const workshop = document.getElementById("gekozenWorkshop").value;
+
+      if (!workshop) {
+        feedback.className = "alert error";
+        feedback.textContent = "Kies eerst een workshop!";
+        return;
+      }
+
+      if (SCRIPT_URL.includes("PLAK_HIER")) {
+        feedback.className = "alert error";
+        feedback.textContent = "Let op docent: de Google Script URL is nog niet ingevuld in index.html.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Bezig met inschrijven...";
+      feedback.style.display = "none";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ naam, klas, workshop })
+        });
+        const result = await response.json();
+
+        if (result.beschikbaar) {
+          updateWeergave(result.beschikbaar);
+        }
+
+        if (result.status === "success") {
+          feedback.className = "alert success";
+          feedback.textContent = result.message;
+          document.getElementById("inschrijfForm").reset();
+          document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+        } else {
+          feedback.className = "alert error";
+          feedback.textContent = result.message;
+        }
+      } catch (err) {
+        feedback.className = "alert error";
+        feedback.textContent = "Verbindingsfout. Controleer je internet en probeer het opnieuw.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Definitief inschrijven";
+      }
+    });
+
+    // Laad actuele standen bij openen van de pagina
+    laadPlekken();
+  </script>
+</body>
+</html>
